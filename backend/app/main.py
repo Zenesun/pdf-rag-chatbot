@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from app.pdf_reader import extract_text_from_pdf
 
 app = FastAPI(
     title="PDF RAG Chatbot",
@@ -33,9 +34,13 @@ async def upload_pdf(file: UploadFile):
             detail="Invalid PDF file."
         )
 
+    extracted_pages = extract_text_from_pdf(content)
+
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "size": len(content),
-        "message": "PDF uploaded successfully!"
+        "pages": len(extracted_pages),
+        "extracted_text": extracted_pages,
+        "message": "PDF uploaded and processed successfully!"
     }
