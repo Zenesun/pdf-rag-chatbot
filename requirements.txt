@@ -2,3 +2,4 @@ fastapi[standard]
 streamlit
 langchain-openai
 python-dotenv
+pymupdf
