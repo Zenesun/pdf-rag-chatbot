@@ -1,0 +1,2 @@
+[server]
+maxUploadSize = 10 # keep in sync with MAX_FILE_SIZE_MB in backend/app/main.py
