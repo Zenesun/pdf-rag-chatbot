@@ -12,3 +12,7 @@ def extract_text_from_pdf(pdf_bytes: bytes):
             })
 
     return extracted_pages
+
+
+def has_extractable_text(extracted_pages):
+    return any(page["text"].strip() for page in extracted_pages)

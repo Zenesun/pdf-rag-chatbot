@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
-from app.pdf_reader import extract_text_from_pdf
+from app.pdf_reader import extract_text_from_pdf, has_extractable_text
+
 
 MAX_FILE_SIZE_MB = 10   # keep in sync with maxUploadSize in frontend/.streamlit/config.toml
 MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
@@ -44,6 +45,12 @@ async def upload_pdf(file: UploadFile):
         )
 
     extracted_pages = extract_text_from_pdf(content)
+
+    if not has_extractable_text(extracted_pages):
+        raise HTTPException(
+            status_code=422,
+            detail="No text found in this PDF. It may be a scanned document, which is not supported yet."
+        )
 
     return {
         "filename": file.filename,
