@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, HTTPException
 from app.pdf_reader import extract_text_from_pdf, has_extractable_text
 from app.text_splitter import split_text_into_chunks
 
