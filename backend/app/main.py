@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from app.pdf_reader import extract_text_from_pdf, has_extractable_text
+from app.text_splitter import split_text_into_chunks
 
 
 MAX_FILE_SIZE_MB = 10   # keep in sync with maxUploadSize in frontend/.streamlit/config.toml
@@ -52,11 +53,14 @@ async def upload_pdf(file: UploadFile):
             detail="No text found in this PDF. It may be a scanned document, which is not supported yet."
         )
 
+    chunks = split_text_into_chunks(extracted_pages)
+
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "size": len(content),
         "pages": len(extracted_pages),
+        "chunks": len(chunks),
         "extracted_text": extracted_pages,
         "message": "PDF uploaded and processed successfully!"
     }
